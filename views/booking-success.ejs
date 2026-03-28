@@ -1,0 +1,70 @@
+<section class="success-page">
+  <div class="container">
+    <div class="success-card">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h1>Đặt Phòng Thành Công!</h1>
+      <p class="success-sub">Cảm ơn bạn đã tin tưởng LuxStay. Chúng tôi sẽ liên hệ xác nhận sớm nhất.</p>
+
+      <div class="booking-receipt">
+        <h3><i class="fas fa-receipt"></i> Thông Tin Đặt Phòng</h3>
+        <div class="receipt-grid">
+          <div class="receipt-row">
+            <span class="label">Mã đặt phòng:</span>
+            <span class="value mono"><%= booking._id %></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Khách hàng:</span>
+            <span class="value"><%= booking.guestName %></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Email:</span>
+            <span class="value"><%= booking.guestEmail %></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Điện thoại:</span>
+            <span class="value"><%= booking.guestPhone %></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Khách sạn:</span>
+            <span class="value"><%= booking.hotelId.name %></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Loại phòng:</span>
+            <span class="value"><%= booking.roomId.roomType %></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Nhận phòng:</span>
+            <span class="value"><%= new Date(booking.checkInDate).toLocaleDateString('vi-VN') %></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Trả phòng:</span>
+            <span class="value"><%= new Date(booking.checkOutDate).toLocaleDateString('vi-VN') %></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Số phòng:</span>
+            <span class="value"><%= booking.roomCount %></span>
+          </div>
+          <div class="receipt-row total-row">
+            <span class="label">Tổng tiền:</span>
+            <span class="value total-price"><%= booking.totalPrice.toLocaleString('vi-VN') %>₫</span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Trạng thái:</span>
+            <span class="value"><span class="status-badge status-confirmed">Đã xác nhận</span></span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Thanh toán:</span>
+            <span class="value"><span class="status-badge status-unpaid">Chưa thanh toán</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a href="/" class="btn-primary"><i class="fas fa-home"></i> Về Trang Chủ</a>
+        <a href="/search" class="btn-outline"><i class="fas fa-search"></i> Tìm Phòng Khác</a>
+      </div>
+    </div>
+  </div>
+</section>

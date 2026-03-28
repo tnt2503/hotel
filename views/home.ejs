@@ -1,0 +1,124 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Tìm Phòng Khách Sạn<br><span>Hoàn Hảo Cho Bạn</span></h1>
+    <p class="hero-sub">Đặt phòng nhanh chóng, tiện lợi và an toàn</p>
+
+    <form class="search-bar" action="/search" method="GET">
+      <div class="search-field">
+        <label><i class="fas fa-map-marker-alt"></i> Địa điểm</label>
+        <select name="city">
+          <option value="">Tất cả địa điểm</option>
+          <% cities.forEach(c => { %>
+            <option value="<%= c %>" <%= searchParams.city === c ? 'selected' : '' %>><%= c %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="search-field">
+        <label><i class="fas fa-calendar"></i> Check-in</label>
+        <input type="date" name="checkIn" value="<%= searchParams.checkIn || '' %>" min="<%= new Date().toISOString().split('T')[0] %>">
+      </div>
+      <div class="search-field">
+        <label><i class="fas fa-calendar-check"></i> Check-out</label>
+        <input type="date" name="checkOut" value="<%= searchParams.checkOut || '' %>">
+      </div>
+      <div class="search-field">
+        <label><i class="fas fa-user"></i> Khách</label>
+        <select name="guests">
+          <option value="1">1 người</option>
+          <option value="2" selected>2 người</option>
+          <option value="3">3 người</option>
+          <option value="4">4+ người</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-search">
+        <i class="fas fa-search"></i> Tìm Kiếm
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Phòng nổi bật -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Phòng Nổi Bật</h2>
+      <p class="section-sub">Những phòng khách sạn tốt nhất dành cho bạn</p>
+    </div>
+
+    <div class="rooms-grid">
+      <% rooms.forEach(room => { %>
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="<%= room.images && room.images[0] ? room.images[0] : 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600' %>" 
+               alt="<%= room.roomType %>" class="room-img" loading="lazy">
+          <div class="room-badge"><%= room.roomType %></div>
+        </div>
+        <div class="room-info">
+          <h3 class="room-name"><%= room.roomType %></h3>
+          <p class="room-hotel">
+            <i class="fas fa-hotel"></i> <%= room.hotelId ? room.hotelId.name : '' %>
+          </p>
+          <p class="room-location">
+            <i class="fas fa-map-marker-alt"></i> <%= room.hotelId ? room.hotelId.city : '' %>
+          </p>
+          <div class="room-amenities">
+            <% if (room.amenities) { room.amenities.slice(0,3).forEach(a => { %>
+              <span class="amenity-tag">
+                <i class="fas fa-check"></i> <%= a %>
+              </span>
+            <% }) } %>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="price-num"><%= room.pricePerNight.toLocaleString('vi-VN') %>₫</span>
+              <span class="price-unit">/ đêm</span>
+            </div>
+            <a href="/rooms/<%= room._id %>" class="btn-detail">Xem Chi Tiết</a>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+    <% if (rooms.length === 0) { %>
+    <div class="empty-state">
+      <i class="fas fa-bed"></i>
+      <p>Chưa có phòng nào. <a href="/search">Tìm kiếm phòng</a></p>
+    </div>
+    <% } %>
+
+    <div class="section-cta">
+      <a href="/search" class="btn-outline">Xem Tất Cả Phòng <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-hotel"></i></div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Khách sạn</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-bed"></i></div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Loại phòng</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-num">10,000+</div>
+        <div class="stat-label">Khách hàng</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-star"></i></div>
+        <div class="stat-num">4.8</div>
+        <div class="stat-label">Đánh giá TB</div>
+      </div>
+    </div>
+  </div>
+</section>

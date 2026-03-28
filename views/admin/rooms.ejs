@@ -1,0 +1,59 @@
+<div class="admin-layout">
+  <%- include('../partials/admin-sidebar') %>
+  <div class="admin-main">
+    <div class="admin-header">
+      <h1><i class="fas fa-bed"></i> Quản Lý Phòng</h1>
+      <a href="/admin/rooms/new" class="btn-primary"><i class="fas fa-plus"></i> Thêm Phòng Mới</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Hình</th>
+            <th>Loại Phòng</th>
+            <th>Khách Sạn</th>
+            <th>Giá/Đêm</th>
+            <th>Sức Chứa</th>
+            <th>Trống/Tổng</th>
+            <th>Thao Tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% rooms.forEach(room => { %>
+          <tr>
+            <td>
+              <img src="<%= room.images && room.images[0] ? room.images[0] : 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=100' %>"
+                   alt="" style="width:70px;height:50px;object-fit:cover;border-radius:6px;">
+            </td>
+            <td><strong><%= room.roomType %></strong></td>
+            <td><%= room.hotelId ? room.hotelId.name : 'N/A' %><br><small><%= room.hotelId ? room.hotelId.city : '' %></small></td>
+            <td><%= room.pricePerNight.toLocaleString('vi-VN') %>₫</td>
+            <td><%= room.capacity %> người</td>
+            <td>
+              <span class="<%= room.availableRooms > 0 ? 'text-green' : 'text-red' %>">
+                <%= room.availableRooms %>/<%= room.quantity %>
+              </span>
+            </td>
+            <td class="action-btns">
+              <a href="/rooms/<%= room._id %>" class="btn-sm btn-view" title="Xem"><i class="fas fa-eye"></i></a>
+              <a href="/admin/rooms/<%= room._id %>/edit" class="btn-sm btn-edit" title="Sửa"><i class="fas fa-edit"></i></a>
+              <form action="/admin/rooms/<%= room._id %>?_method=DELETE" method="POST" style="display:inline"
+                    onsubmit="return confirm('Bạn có chắc muốn xóa phòng này?')">
+                <button type="submit" class="btn-sm btn-delete" title="Xóa"><i class="fas fa-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <% if (rooms.length === 0) { %>
+      <div class="empty-state">
+        <i class="fas fa-bed"></i>
+        <p>Chưa có phòng nào. <a href="/admin/rooms/new">Thêm phòng mới</a></p>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</div>

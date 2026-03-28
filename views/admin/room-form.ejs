@@ -1,0 +1,93 @@
+<div class="admin-layout">
+  <%- include('../partials/admin-sidebar') %>
+  <div class="admin-main">
+    <div class="admin-header">
+      <h1><i class="fas fa-<%= room ? 'edit' : 'plus' %>"></i> <%= room ? 'Sửa Phòng' : 'Thêm Phòng Mới' %></h1>
+      <a href="/admin/rooms" class="btn-outline"><i class="fas fa-arrow-left"></i> Quay lại</a>
+    </div>
+
+    <div class="form-card">
+      <form action="<%= room ? '/admin/rooms/' + room._id + '?_method=PUT' : '/admin/rooms' %>" method="POST" class="admin-form">
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Khách Sạn <span class="required">*</span></label>
+            <select name="hotelId" class="form-control" required>
+              <option value="">-- Chọn khách sạn --</option>
+              <% hotels.forEach(h => { %>
+                <option value="<%= h._id %>" <%= room && room.hotelId && room.hotelId.toString() === h._id.toString() ? 'selected' : '' %>>
+                  <%= h.name %> - <%= h.city %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Loại Phòng <span class="required">*</span></label>
+            <input type="text" name="roomType" class="form-control"
+              value="<%= room ? room.roomType : '' %>" placeholder="Deluxe, Suite, Standard..." required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Giá / Đêm (VNĐ) <span class="required">*</span></label>
+            <input type="number" name="pricePerNight" class="form-control"
+              value="<%= room ? room.pricePerNight : '' %>" placeholder="1200000" min="0" required>
+          </div>
+          <div class="form-group">
+            <label>Sức Chứa (người)</label>
+            <input type="number" name="capacity" class="form-control"
+              value="<%= room ? room.capacity : 2 %>" min="1" max="10">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Tổng Số Phòng</label>
+            <input type="number" name="quantity" class="form-control"
+              value="<%= room ? room.quantity : 10 %>" min="1">
+          </div>
+          <% if (room) { %>
+          <div class="form-group">
+            <label>Phòng Còn Trống</label>
+            <input type="number" name="availableRooms" class="form-control"
+              value="<%= room.availableRooms %>" min="0" max="<%= room.quantity %>">
+          </div>
+          <% } %>
+          <div class="form-group">
+            <label>Diện Tích (m²)</label>
+            <input type="number" name="size" class="form-control"
+              value="<%= room ? room.size : '' %>" placeholder="30">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mô Tả</label>
+          <textarea name="description" class="form-control" rows="3"
+            placeholder="Mô tả về phòng..."><%= room ? room.description : '' %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Tiện Nghi <small>(phân cách bởi dấu phẩy)</small></label>
+          <input type="text" name="amenities" class="form-control"
+            value="<%= room && room.amenities ? room.amenities.join(', ') : '' %>"
+            placeholder="wifi, may lanh, ho boi, minibar">
+        </div>
+
+        <div class="form-group">
+          <label>URL Hình Ảnh <small>(phân cách bởi dấu phẩy)</small></label>
+          <input type="text" name="images" class="form-control"
+            value="<%= room && room.images ? room.images.join(', ') : '' %>"
+            placeholder="https://example.com/img1.jpg, https://...">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-save"></i> <%= room ? 'Cập Nhật Phòng' : 'Thêm Phòng' %>
+          </button>
+          <a href="/admin/rooms" class="btn-outline">Hủy</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<div class="admin-layout">
+  <%- include('../partials/admin-sidebar') %>
+  <div class="admin-main">
+    <div class="admin-header">
+      <h1><i class="fas fa-calendar-check"></i> Danh Sách Đặt Phòng</h1>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <form action="/admin/bookings" method="GET" class="filter-form">
+        <input type="text" name="search" placeholder="Tìm tên, email, SĐT..." class="form-control" value="<%= search || '' %>">
+        <select name="status" class="form-control">
+          <option value="">Tất cả trạng thái</option>
+          <option value="pending" <%= status === 'pending' ? 'selected' : '' %>>Chờ xác nhận</option>
+          <option value="confirmed" <%= status === 'confirmed' ? 'selected' : '' %>>Đã xác nhận</option>
+          <option value="cancelled" <%= status === 'cancelled' ? 'selected' : '' %>>Đã hủy</option>
+          <option value="completed" <%= status === 'completed' ? 'selected' : '' %>>Hoàn thành</option>
+        </select>
+        <button type="submit" class="btn-primary"><i class="fas fa-search"></i> Lọc</button>
+        <a href="/admin/bookings" class="btn-outline">Reset</a>
+      </form>
+      <span class="result-count">Tổng: <strong><%= bookings.length %></strong> đặt phòng</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Khách Hàng</th>
+            <th>Phòng / Khách Sạn</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Phòng</th>
+            <th>Tổng Tiền</th>
+            <th>Trạng Thái</th>
+            <th>Thanh Toán</th>
+            <th>Thao Tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% bookings.forEach((b, i) => { %>
+          <tr>
+            <td><small><%= i+1 %></small></td>
+            <td>
+              <strong><%= b.guestName %></strong><br>
+              <small><i class="fas fa-envelope"></i> <%= b.guestEmail %></small><br>
+              <small><i class="fas fa-phone"></i> <%= b.guestPhone %></small>
+            </td>
+            <td>
+              <strong><%= b.roomId ? b.roomId.roomType : 'N/A' %></strong><br>
+              <small><%= b.hotelId ? b.hotelId.name : 'N/A' %></small>
+            </td>
+            <td><%= new Date(b.checkInDate).toLocaleDateString('vi-VN') %></td>
+            <td><%= new Date(b.checkOutDate).toLocaleDateString('vi-VN') %></td>
+            <td><%= b.roomCount %></td>
+            <td><strong><%= b.totalPrice.toLocaleString('vi-VN') %>₫</strong></td>
+            <td><span class="status-badge status-<%= b.status %>"><%= b.status %></span></td>
+            <td><span class="status-badge status-<%= b.paymentStatus %>"><%= b.paymentStatus %></span></td>
+            <td>
+              <form action="/admin/bookings/<%= b._id %>/status?_method=PUT" method="POST" class="inline-form">
+                <select name="status" class="form-control-sm" onchange="this.form.submit()">
+                  <option value="pending" <%= b.status==='pending' ? 'selected':'' %>>Chờ xác nhận</option>
+                  <option value="confirmed" <%= b.status==='confirmed' ? 'selected':'' %>>Xác nhận</option>
+                  <option value="completed" <%= b.status==='completed' ? 'selected':'' %>>Hoàn thành</option>
+                  <option value="cancelled" <%= b.status==='cancelled' ? 'selected':'' %>>Hủy</option>
+                </select>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <% if (bookings.length === 0) { %>
+      <div class="empty-state">
+        <i class="fas fa-calendar-times"></i>
+        <p>Không có đặt phòng nào.</p>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</div>

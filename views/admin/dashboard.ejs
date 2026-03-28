@@ -1,0 +1,59 @@
+<div class="admin-layout">
+  <%- include('../partials/admin-sidebar') %>
+  <div class="admin-main">
+    <div class="admin-header">
+      <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+    </div>
+
+    <div class="stats-cards">
+      <div class="stat-card stat-blue">
+        <div class="stat-card-icon"><i class="fas fa-bed"></i></div>
+        <div class="stat-card-info">
+          <div class="stat-card-num"><%= roomCount %></div>
+          <div class="stat-card-label">Tổng Phòng</div>
+        </div>
+      </div>
+      <div class="stat-card stat-green">
+        <div class="stat-card-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="stat-card-info">
+          <div class="stat-card-num"><%= bookingCount %></div>
+          <div class="stat-card-label">Đặt Phòng</div>
+        </div>
+      </div>
+      <div class="stat-card stat-orange">
+        <div class="stat-card-icon"><i class="fas fa-hotel"></i></div>
+        <div class="stat-card-info">
+          <div class="stat-card-num"><%= hotelCount %></div>
+          <div class="stat-card-label">Khách Sạn</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recent-section">
+      <h2>Đặt Phòng Gần Đây</h2>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Khách hàng</th>
+            <th>Phòng</th>
+            <th>Check-in</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentBookings.forEach(b => { %>
+          <tr>
+            <td><strong><%= b.guestName %></strong><br><small><%= b.guestEmail %></small></td>
+            <td><%= b.roomId ? b.roomId.roomType : 'N/A' %></td>
+            <td><%= new Date(b.checkInDate).toLocaleDateString('vi-VN') %></td>
+            <td><strong><%= b.totalPrice.toLocaleString('vi-VN') %>₫</strong></td>
+            <td><span class="status-badge status-<%= b.status %>"><%= b.status %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <a href="/admin/bookings" class="btn-link">Xem tất cả <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<section class="search-page">
+  <div class="container">
+    <div class="search-header">
+      <h1><i class="fas fa-search"></i> Tìm Phòng Còn Trống</h1>
+      <p>Tìm phòng theo ngày check-in và check-out của bạn</p>
+    </div>
+
+    <!-- Search Form -->
+    <form class="search-form-inline" action="/search" method="GET">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Địa điểm</label>
+          <select name="city" class="form-control">
+            <option value="">Tất cả</option>
+            <% cities.forEach(c => { %>
+              <option value="<%= c %>" <%= searchParams.city === c ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Check-in <span class="required">*</span></label>
+          <input type="date" name="checkIn" class="form-control" value="<%= searchParams.checkIn || '' %>" min="<%= new Date().toISOString().split('T')[0] %>">
+        </div>
+        <div class="form-group">
+          <label>Check-out <span class="required">*</span></label>
+          <input type="date" name="checkOut" class="form-control" value="<%= searchParams.checkOut || '' %>">
+        </div>
+        <div class="form-group">
+          <label>Số khách</label>
+          <select name="guests" class="form-control">
+            <option value="1" <%= searchParams.guests === '1' ? 'selected' : '' %>>1 người</option>
+            <option value="2" <%= !searchParams.guests || searchParams.guests === '2' ? 'selected' : '' %>>2 người</option>
+            <option value="3" <%= searchParams.guests === '3' ? 'selected' : '' %>>3 người</option>
+            <option value="4" <%= searchParams.guests === '4' ? 'selected' : '' %>>4+ người</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary"><i class="fas fa-search"></i> Tìm Kiếm</button>
+      </div>
+    </form>
+
+    <!-- Results -->
+    <div class="results-header">
+      <h3>Tìm thấy <strong><%= rooms.length %></strong> phòng phù hợp</h3>
+    </div>
+
+    <div class="rooms-list">
+      <% rooms.forEach(room => { %>
+      <div class="room-list-card">
+        <div class="room-list-img">
+          <img src="<%= room.images && room.images[0] ? room.images[0] : 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400' %>" alt="<%= room.roomType %>">
+          <div class="available-badge"><%= room.availableRooms %> phòng trống</div>
+        </div>
+        <div class="room-list-info">
+          <h3><%= room.roomType %></h3>
+          <p class="hotel-name"><i class="fas fa-hotel"></i> <%= room.hotelId ? room.hotelId.name : '' %></p>
+          <p class="location"><i class="fas fa-map-marker-alt"></i> <%= room.hotelId ? room.hotelId.city : '' %></p>
+          <div class="room-specs">
+            <span><i class="fas fa-users"></i> <%= room.capacity %> người</span>
+            <span><i class="fas fa-vector-square"></i> <%= room.size %>m²</span>
+          </div>
+          <p class="room-desc"><%= room.description ? room.description.substring(0, 100) + '...' : '' %></p>
+          <div class="amenities-row">
+            <% if (room.amenities) { room.amenities.slice(0,4).forEach(a => { %>
+              <span class="amenity-pill"><i class="fas fa-check"></i> <%= a %></span>
+            <% }) } %>
+          </div>
+        </div>
+        <div class="room-list-price">
+          <div class="price-big"><%= room.pricePerNight.toLocaleString('vi-VN') %>₫</div>
+          <div class="price-night">/ đêm</div>
+          <% const checkIn = searchParams.checkIn; const checkOut = searchParams.checkOut; %>
+          <a href="/rooms/<%= room._id %>" class="btn-view">Xem Chi Tiết</a>
+          <a href="/bookings/new/<%= room._id %><%= checkIn ? '?checkIn='+checkIn+'&checkOut='+checkOut : '' %>" class="btn-book-now">Đặt Ngay</a>
+          <p class="cancel-note"><i class="fas fa-shield-alt"></i> Miễn phí hủy trước 24h</p>
+        </div>
+      </div>
+      <% }) %>
+
+      <% if (rooms.length === 0) { %>
+      <div class="empty-results">
+        <i class="fas fa-search"></i>
+        <h3>Không tìm thấy phòng phù hợp</h3>
+        <p>Hãy thử thay đổi điều kiện tìm kiếm</p>
+        <a href="/" class="btn-primary">Về Trang Chủ</a>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>

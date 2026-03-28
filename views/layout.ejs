@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title || 'Hotel Booking' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <i class="fas fa-hotel"></i>
+        <span>LuxStay</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Trang Chủ</a>
+        <a href="/search" class="nav-link">Tìm Phòng</a>
+        <% if (currentUser) { %>
+          <% if (currentUser.role === 'admin') { %>
+            <a href="/admin" class="nav-link nav-admin"><i class="fas fa-cog"></i> Admin</a>
+          <% } %>
+          <div class="nav-user">
+            <i class="fas fa-user-circle"></i>
+            <span><%= currentUser.fullName %></span>
+            <a href="/auth/logout" class="btn-logout">Đăng Xuất</a>
+          </div>
+        <% } else { %>
+          <a href="/auth/login" class="nav-link">Đăng Nhập</a>
+          <a href="/auth/register" class="btn-register">Đăng Ký</a>
+        <% } %>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  <% if (success && success.length > 0) { %>
+    <div class="flash flash-success"><i class="fas fa-check-circle"></i> <%= success %></div>
+  <% } %>
+  <% if (error && error.length > 0) { %>
+    <div class="flash flash-error"><i class="fas fa-exclamation-circle"></i> <%= error %></div>
+  <% } %>
+
+  <!-- Content -->
+  <main>
+    <%- body %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="fas fa-hotel"></i> <strong>LuxStay</strong>
+        <p>Đặt phòng khách sạn nhanh chóng, tiện lợi và an toàn.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Liên kết</h4>
+        <a href="/">Trang chủ</a>
+        <a href="/search">Tìm phòng</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Liên hệ</h4>
+        <p><i class="fas fa-phone"></i> 1900 1234</p>
+        <p><i class="fas fa-envelope"></i> support@luxstay.vn</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 LuxStay. All rights reserved.</div>
+  </footer>
+
+  <script>
+    setTimeout(() => {
+      document.querySelectorAll('.flash').forEach(el => el.style.display = 'none');
+    }, 4000);
+  </script>
+</body>
+</html>

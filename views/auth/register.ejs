@@ -1,0 +1,35 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <i class="fas fa-hotel auth-logo"></i>
+      <h1>Đăng Ký</h1>
+      <p>Tạo tài khoản LuxStay ngay hôm nay</p>
+    </div>
+    <form action="/auth/register" method="POST" class="auth-form">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Họ và tên</label>
+        <input type="text" name="fullName" class="form-control" placeholder="Nguyen Van A" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" name="email" class="form-control" placeholder="email@gmail.com" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Mật khẩu</label>
+        <input type="password" name="password" class="form-control" placeholder="Ít nhất 6 ký tự" minlength="6" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-phone"></i> Số điện thoại</label>
+        <input type="tel" name="phone" class="form-control" placeholder="0123456789">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-map-marker-alt"></i> Địa chỉ</label>
+        <input type="text" name="address" class="form-control" placeholder="Da Nang">
+      </div>
+      <button type="submit" class="btn-primary btn-full">Đăng Ký</button>
+    </form>
+    <div class="auth-footer">
+      <p>Đã có tài khoản? <a href="/auth/login">Đăng nhập</a></p>
+    </div>
+  </div>
+</section>

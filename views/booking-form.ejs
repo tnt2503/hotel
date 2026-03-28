@@ -1,0 +1,119 @@
+<section class="booking-page">
+  <div class="container">
+    <h1 class="page-title"><i class="fas fa-calendar-check"></i> Đặt Phòng</h1>
+
+    <div class="booking-layout">
+      <!-- Left: Form -->
+      <div class="booking-form-wrap">
+        <form action="/bookings" method="POST" class="booking-form" id="bookingForm">
+          <input type="hidden" name="roomId" value="<%= room._id %>">
+
+          <div class="form-group">
+            <label>Tên của bạn <span class="required">*</span></label>
+            <input type="text" name="guestName" class="form-control"
+              value="<%= user ? user.fullName : '' %>" placeholder="Nguyen Van A" required>
+          </div>
+
+          <div class="form-group">
+            <label>Số điện thoại <span class="required">*</span></label>
+            <input type="tel" name="guestPhone" class="form-control"
+              value="<%= user ? user.phone || '' : '' %>" placeholder="0123456789" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" name="guestEmail" class="form-control"
+              value="<%= user ? user.email : '' %>" placeholder="email@gmail.com" required>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Ngày nhận phòng <span class="required">*</span></label>
+              <input type="date" name="checkInDate" id="checkIn" class="form-control"
+                value="<%= checkIn || '' %>" min="<%= new Date().toISOString().split('T')[0] %>" required>
+            </div>
+            <div class="form-group">
+              <label>Ngày trả phòng <span class="required">*</span></label>
+              <input type="date" name="checkOutDate" id="checkOut" class="form-control"
+                value="<%= checkOut || '' %>" required>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Số lượng phòng <span class="required">*</span></label>
+              <select name="roomCount" id="roomCount" class="form-control" onchange="calcTotal()">
+                <% for(let i=1; i<=Math.min(room.availableRooms, 5); i++) { %>
+                  <option value="<%= i %>"><%= i %> phòng</option>
+                <% } %>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Số khách</label>
+              <select name="guests" class="form-control">
+                <option>1 người lớn</option>
+                <option selected>2 người lớn</option>
+                <option>2 người lớn, 1 trẻ em</option>
+                <option>2 người lớn, 2 trẻ em</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-confirm">
+            <i class="fas fa-check-circle"></i> Xác Nhận Đặt Phòng
+          </button>
+          <p class="security-note"><i class="fas fa-lock"></i> Thông tin của bạn được bảo mật</p>
+        </form>
+      </div>
+
+      <!-- Right: Summary -->
+      <div class="booking-summary">
+        <div class="summary-card">
+          <img src="<%= room.images && room.images[0] ? room.images[0] : 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400' %>"
+               alt="<%= room.roomType %>" class="summary-img">
+          <div class="summary-info">
+            <h3><%= room.roomType %></h3>
+            <p><%= room.hotelId.name %></p>
+            <div class="summary-specs">
+              <span><i class="fas fa-layer-group"></i> <%= room.roomType %></span>
+              <span>
+                <% for(let i=0;i<room.hotelId.stars;i++) { %><i class="fas fa-star" style="color:#f59e0b;font-size:11px"></i><% } %>
+              </span>
+              <span><i class="fas fa-hotel"></i> <%= room.hotelId.name %></span>
+              <span><i class="fas fa-map-marker-alt"></i> <%= room.hotelId.city %></span>
+              <span><i class="fas fa-users"></i> 1 phòng, <%= room.capacity %> người</span>
+            </div>
+            <div class="summary-price-row">
+              <span>1 x <%= room.pricePerNight.toLocaleString('vi-VN') %>₫</span>
+            </div>
+            <div class="summary-total">
+              Tổng cộng: <strong id="totalDisplay"><%= room.pricePerNight.toLocaleString('vi-VN') %>₫</strong>
+            </div>
+            <div class="summary-free"><i class="fas fa-check-circle" style="color:#22c55e"></i> Miễn phí hủy trước 24h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const pricePerNight = <%= room.pricePerNight %>;
+
+function calcTotal() {
+  const checkIn = new Date(document.getElementById('checkIn').value);
+  const checkOut = new Date(document.getElementById('checkOut').value);
+  const roomCount = parseInt(document.getElementById('roomCount').value) || 1;
+
+  if (checkIn && checkOut && checkOut > checkIn) {
+    const nights = Math.ceil((checkOut - checkIn) / (1000*60*60*24));
+    const total = nights * pricePerNight * roomCount;
+    document.getElementById('totalDisplay').textContent = total.toLocaleString('vi-VN') + '₫';
+  }
+}
+
+document.getElementById('checkIn').addEventListener('change', calcTotal);
+document.getElementById('checkOut').addEventListener('change', calcTotal);
+document.getElementById('roomCount').addEventListener('change', calcTotal);
+calcTotal();
+</script>
